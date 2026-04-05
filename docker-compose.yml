@@ -1,0 +1,22 @@
+services:
+  jrnl-md:
+    build: .
+    container_name: jrnl-md
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    environment:
+      - JRNL_DB_PATH=/app/data/jrnl.db
+      - JRNL_SESSION_SECRET=${SESSION_SECRET}
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.jrnl-md.rule=Host(`jrnl.lab.kyumerican0.com`)"
+      - "traefik.http.routers.jrnl-md.entrypoints=websecure"
+      - "traefik.http.routers.jrnl-md.tls.certresolver=cloudflare"
+      - "traefik.http.services.jrnl-md.loadbalancer.server.port=8080"
+    networks:
+      - homelab
+
+networks:
+  homelab:
+    external: true

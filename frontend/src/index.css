@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'AndolScienceOrbit';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2205@1.0/Unreal_science_orbit.woff2') format('woff2');
+  font-weight: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+
+    --primary: 220 14% 46%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 7%;
+
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 7%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 220 14% 46%;
+
+    --highlight-warm: 38 92% 50%;
+    --highlight-cool: 217 91% 60%;
+
+    --radius: 0.25rem;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 220 14% 60%;
+    --primary-foreground: 0 0% 7%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 62% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 220 14% 60%;
+
+    --highlight-warm: 38 85% 55%;
+    --highlight-cool: 217 85% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'AndolScienceOrbit', system-ui, sans-serif;
+  }
+}
+
+/* Highlight classes */
+.highlight-warm {
+  background-color: hsl(var(--highlight-warm) / 0.25);
+  border-left: 3px solid hsl(var(--highlight-warm));
+}
+
+.highlight-cool {
+  background-color: hsl(var(--highlight-cool) / 0.2);
+  border-left: 3px solid hsl(var(--highlight-cool));
+}
+
+/* Entry type symbols */
+.bullet-task::before { content: '•'; }
+.bullet-event::before { content: '○'; }
+.bullet-note::before { content: '−'; }
+
+/* Animations — use `translate` property to avoid conflicting with Tailwind's transform utilities */
+@keyframes slideUp {
+  from { translate: 0 2rem; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.2s ease-out forwards;
+}
+
+.animate-fade-out {
+  animation: fadeOut 0.3s ease-in forwards;
+}

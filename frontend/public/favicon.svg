@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- background -->
+  <rect width="32" height="32" rx="6" fill="#1a1a1a"/>
+  <!-- row 1: filled bullet (task) + line -->
+  <circle cx="8" cy="11" r="2.2" fill="#e5e5e5"/>
+  <rect x="13" y="9.8" width="11" height="2.4" rx="1.2" fill="#e5e5e5"/>
+  <!-- row 2: open circle (event) + shorter line -->
+  <circle cx="8" cy="17" r="2.2" fill="none" stroke="#e5e5e5" stroke-width="1.4"/>
+  <rect x="13" y="15.8" width="8" height="2.4" rx="1.2" fill="#6b7280"/>
+  <!-- row 3: dash (note) + shorter line -->
+  <rect x="5.8" y="21.8" width="4.4" height="2.4" rx="1.2" fill="#6b7280"/>
+  <rect x="13" y="21.8" width="9" height="2.4" rx="1.2" fill="#6b7280"/>
+</svg>

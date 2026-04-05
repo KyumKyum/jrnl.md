@@ -1,0 +1,23 @@
+# Data
+data/
+
+# Frontend build output
+frontend/dist/
+frontend/node_modules/
+
+# Backend binary
+backend/jrnlmd
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
